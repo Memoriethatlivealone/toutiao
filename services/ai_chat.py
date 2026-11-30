@@ -22,7 +22,6 @@ from models.news import Category, News
 # 和 db_config/cache 一样，从项目根目录 .env 读取 AI 配置
 ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 load_dotenv(ENV_FILE)
-
 AI_API_KEY = os.getenv("AI_API_KEY", "")
 AI_BASE_URL = os.getenv(
     "AI_BASE_URL", "https://maas.qianwenaiapi.com/compatible-mode/v1"
@@ -65,7 +64,6 @@ async def get_categories() -> str:
 @tool
 async def get_news_list(category_id: int, page: int = 1, page_size: int = 5) -> str:
     """按分类分页查询新闻列表。
-
     Args:
         category_id: 分类 id，先用 get_categories 获取
         page: 页码，从 1 开始
